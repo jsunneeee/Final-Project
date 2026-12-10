@@ -13,18 +13,12 @@ or use the excerpts as policy advice.
 
 ## Setup
 
-1. Download or clone the project repository.
-2. Open a terminal **in the project root** (the folder containing `eda.py`).
-3. Install Python 3 and the libraries (pandas, Matplotlib, and seaborn used in class):
-
    ```bash
    python3 -m pip install -r requirements.txt
    ```
 
 4. Confirm `data/crawlers.csv`, `data/robots_sources.csv`,
    `data/robots_excerpts/`, and `figures/` are present.
-
-## Reproduce every result
 
 Run these commands from the project root:
 
@@ -57,7 +51,7 @@ exact paired sign-test p-value are also printed in the terminal.
 - `data/crawlers.csv`: Alternate Futures crawler reference.
 - `data/robots_sources.csv`: titles and URLs of 14 source excerpts.
 - `data/robots_excerpts/*.txt`: *selected excerpts*, not whole robots.txt
-  files. See `data/robots_excerpts/ABOUT.md` for caveats and provenance.
+  files. See `data/robots_excerpts/ABOUT.md` for caveats.
 - `figures/`: output PNG plots. Figure 3 is `providers.png`.
 - `part3_report.pdf`: report describing the results and limitations.
 
@@ -81,11 +75,3 @@ not evaluate paths, URL precedence, special wildcard patterns, or crawler
 compliance. The paired test only describes this selected sample; its p-value
 is not evidence for a web-wide blocking difference. Historical trend data
 are not available.
-
-## Working with your existing project
-
-These files are a **replacement draft**. Back up any newer edits in your
-GitHub repository before adding them. Update your report and README after
-making changes, so the code matches the report. The course asks for a
-public repository link inside the submitted PDF; the final repository push
-and visibility must be checked by the student.
