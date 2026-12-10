@@ -1,0 +1,15 @@
+site,file,source_url,review_date
+NASA,nasa.txt,https://www.nasa.gov/robots.txt,2026-12-09
+Harvard,harvard.txt,https://www.harvard.edu/robots.txt,2026-12-09
+Nature,nature.txt,https://www.nature.com/robots.txt,2026-12-09
+MIT Technology Review,mit_technology_review.txt,https://www.technologyreview.com/robots.txt,2026-12-09
+Scientific American,scientific_american.txt,https://www.scientificamerican.com/robots.txt,2026-12-09
+ESPN,espn.txt,https://www.espn.com/robots.txt,2026-12-09
+Stack Overflow,stackoverflow.txt,https://stackoverflow.com/robots.txt,2026-12-09
+Reddit,reddit.txt,https://www.reddit.com/robots.txt,2026-12-09
+The Guardian,guardian.txt,https://www.theguardian.com/robots.txt,2026-12-09
+GitHub,github.txt,https://github.com/robots.txt,2026-12-09
+Python.org,python.txt,https://www.python.org/robots.txt,2026-12-09
+The New Yorker,newyorker.txt,https://www.newyorker.com/robots.txt,2026-12-09
+arXiv,arxiv.txt,https://arxiv.org/robots.txt,2026-12-09
+Oxford University,oxford.txt,https://www.ox.ac.uk/robots.txt,2026-12-09

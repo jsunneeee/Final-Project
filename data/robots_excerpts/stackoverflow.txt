@@ -1,0 +1,10 @@
+User-Agent: *
+Disallow: /posts/
+Allow: /
+
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: ChatGPT-User
+Disallow: /posts/
+Allow: /

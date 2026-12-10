@@ -1,0 +1,7 @@
+User-agent: HTTrack
+User-agent: puf
+Disallow: /
+
+User-agent: *
+Disallow: /~guido/orlijn/
+Disallow: /webstats/

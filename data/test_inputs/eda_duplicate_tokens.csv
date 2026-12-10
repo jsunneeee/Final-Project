@@ -1,0 +1,3 @@
+provider,token,category,automatic_crawler,robots_txt_behavior,primary_purpose,source_url,source_checked
+A,first,search,True,honors,find,site1,2026-08-29
+B,first,training,False,unknown,train,site2,2026-08-29
