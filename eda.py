@@ -40,6 +40,22 @@ def count_categories(data: pd.DataFrame, column: str) -> pd.Series:
     return data[column].value_counts(dropna=False)
 
 
+def count_providers(data: pd.DataFrame) -> pd.Series:
+    """Returns the number of crawler tokens documented for each provider."""
+    return count_categories(data, 'provider')
+
+
+def count_automatic(data: pd.DataFrame) -> pd.Series:
+    """Counts automatic and nonautomatic crawler records."""
+    counts = count_categories(data, 'automatic_crawler')
+    return counts.reindex([True, False], fill_value=0)
+
+
+def count_missing_columns(data: pd.DataFrame) -> pd.Series:
+    """Returns the number of missing values in each column."""
+    return data.isnull().sum()
+
+
 def plot_category_counts(data: pd.DataFrame, output: Path) -> None:
     """Saves a labeled plot of the number of tokens by purpose."""
     sns.set_theme()
@@ -50,6 +66,7 @@ def plot_category_counts(data: pd.DataFrame, output: Path) -> None:
     chart.fig.subplots_adjust(top=0.88, bottom=0.33)
     plt.xticks(rotation=20, ha='right')
     chart.savefig(output / 'figure1.png', dpi=180)
+    chart.savefig(output / 'figure1_categories.png', dpi=180)
     plt.close(chart.fig)
 
 
@@ -66,8 +83,22 @@ def plot_provider_categories(data: pd.DataFrame, output: Path) -> None:
     plt.close(chart.fig)
 
 
+def plot_automatic_counts(data: pd.DataFrame, output: Path) -> None:
+    """Saves Figure 2 from the final report about automatic crawlers."""
+    counts = count_automatic(data)
+    counts.index = ['Automatic', 'Not automatic']
+    ax = counts.plot.bar(figsize=(7, 4))
+    ax.set_title('Figure 2: Automatic crawler flag')
+    ax.set_xlabel('Documented crawler type')
+    ax.set_ylabel('Number of records')
+    plt.xticks(rotation=0)
+    plt.tight_layout()
+    plt.savefig(output / 'figure2_automation.png', dpi=180)
+    plt.close()
+
+
 def main() -> None:
-    """Loads the source, prints EDA summaries, and saves both figures."""
+    """Loads the data, prints summaries, and saves EDA figures."""
     data = load_data(DATA_FILE)
     output = Path(FIGURE_DIRECTORY)
     output.mkdir(exist_ok=True)
@@ -76,7 +107,8 @@ def main() -> None:
     print('Columns:', len(data.columns))
     print('Rows with missing data:', count_missing_rows(data))
     print('Missing values by column:')
-    print(data.isnull().sum())
+    print(count_missing_columns(data))
+    print('Unique crawler tokens:', data['token'].nunique())
 
     for column in REQUIRED_COLUMNS:
         print('\nCounts for', column)
@@ -84,6 +116,7 @@ def main() -> None:
 
     plot_category_counts(data, output)
     plot_provider_categories(data, output)
+    plot_automatic_counts(data, output)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,7 @@
+# robots.txt for arxiv.org
+User-agent: *
+Crawl-delay: 15
+Allow: /archive
+Allow: /abs
+Disallow: /user
+Disallow: /src

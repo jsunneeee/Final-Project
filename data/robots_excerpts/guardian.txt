@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /sendarticle/
+Disallow: /Users/
+
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+Disallow: /

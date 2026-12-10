@@ -1,0 +1,7 @@
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+Crawl-delay: 1
+Allow: /features/codespaces?*
+Disallow: /account-login

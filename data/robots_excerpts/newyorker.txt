@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /auth/
+Allow: /*.js
+
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+Disallow: /
